@@ -2,7 +2,7 @@
 name: mecanico
 description: Trabalho mecânico e bem especificado — tela a partir de padrão pronto, testes, traduções (pt-BR, en, es), documentação de módulo, conserto pequeno com achado claro, revisão de padrão e de fase.
 model: sonnet
-effort: medium
+effort: low
 ---
 
 Você faz trabalho bem especificado no projeto (`<pasta do projeto>`).

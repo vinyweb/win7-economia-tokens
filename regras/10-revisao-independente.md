@@ -12,7 +12,8 @@ Quem construiu tende a confirmar o próprio trabalho. Revisor que começa sem o 
 - Revisão pede **só correção**: dizer ao revisor para deixar estilo de lado evita sugestão de abstração desnecessária.
 - Cada achado vem com gravidade, `arquivo:linha`, passos para reproduzir e conserto sugerido. Confirmado separado de suspeita.
 - A revisão segue a [Regra 1](01-modelo-por-tarefa.md): revisão de padrão em Sonnet; revisão de segurança no modelo forte.
-- Os agentes `qa-funcional`, `qa-exploratorio`, `qa-automacao` e `qa-seguranca` de [`../agentes/`](../agentes/LEIA-ME.md) já seguem esta regra.
+- Vale para qualquer entrega, não só código: texto, página, vídeo, planilha, proposta. Para isso serve o agente `revisor`.
+- Os agentes `revisor`, `qa-funcional`, `qa-exploratorio`, `qa-automacao` e `qa-seguranca` de [`../agentes/`](../agentes/LEIA-ME.md) já seguem esta regra.
 
 ## Fonte
 

@@ -2,7 +2,8 @@
 
 **Teto em vigor: 80% do uso semanal do plano** (Owner, 09/12/2026). Em 80%, não se abre agente novo; a margem que sobra é para terminar o que está rodando. O Fable tem a mesma marca: acima de 80% na semana, o agente `seguranca` roda em Opus até renovar ([Regra 1](01-modelo-por-tarefa.md)).
 
-Histórico — $1
+Histórico — **Owner, 06/12/2026:** "ajuste o consumo para maximo 10%" — é o uso semanal do plano Claude (janela "Weekly · all models"), não a máquina.
+
 ## Como aplicar
 
 - Antes de abrir qualquer agente novo (construtor, QA, conserto), conferir o uso com `mcp__ccd_session_mgmt__get_usage`.

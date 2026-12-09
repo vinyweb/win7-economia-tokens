@@ -7,6 +7,7 @@ Economia nunca vale mais que correção: o barato que erra e obriga a refazer sa
 ## Piso de segurança
 
 - Tarefa que toque desenho de dados, isolamento entre clientes, autenticação, permissão, pagamento ou dado sensível roda **sempre no modelo mais forte liberado**. Pressa e orçamento não rebaixam esse piso.
+- Fora do código, o piso é o mesmo: dado pessoal de cliente, saúde, criança, contrato, e tudo o que move dinheiro ou vai ao ar sem revisão humana.
 - Só o Owner rebaixa o piso, e por escrito (hoje a única exceção é a do Fable acima de 80% na semana, anotada na Regra 1).
 - Tarefa mista (tela nova que também mexe em permissão) é dividida: a parte sensível vai ao modelo forte, o resto ao modelo dela. Se não der para dividir, sobe tudo.
 

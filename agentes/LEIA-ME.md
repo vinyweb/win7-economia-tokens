@@ -1,30 +1,33 @@
 # Agentes prontos, cada um com o modelo certo
 
-Copiados de um projeto real em 09/12/2026. O campo `model:` no cabeÁalho de cada arquivo È o que aplica a [Regra 1](../regras/01-modelo-por-tarefa.md): ao chamar o agente pelo nome, ele j· roda no modelo mais barato que d· conta.
+Dez agentes que servem a qualquer projeto: n√£o trazem caminho, nome de sistema nem comando de um projeto espec√≠fico. O campo `model:` no cabe√ßalho de cada arquivo √© o que aplica a [Regra 1](../regras/01-modelo-por-tarefa.md): ao chamar o agente pelo nome, ele j√° roda no modelo mais barato que d√° conta.
 
-| Agente | Modelo | Para quÍ |
-|---|---|---|
-| `pesquisa-web` | Haiku | pesquisa na web, leitura de p·gina e documentaÁ„o |
-| `levantamento` | Haiku | busca e leitura no cÛdigo, sem editar; devolve a conclus„o |
-| `mecanico` | Sonnet | tela a partir de padr„o, testes, traduÁıes, docs, conserto pequeno |
-| `qa-funcional` | Sonnet | testa a funÁ„o no navegador como o usu·rio usaria |
-| `qa-exploratorio` | Sonnet | tenta quebrar fora do caminho feliz, acessibilidade |
-| `qa-automacao` | Sonnet | escreve os testes que faltam (sÛ arquivos de teste) |
-| `construtor` | Opus | fase ou mÛdulo novo, conserto com v·rias partes |
-| `qa-seguranca` | Opus | ataca a funÁ„o em inst‚ncia local |
-| `seguranca` | Fable | dados, isolamento, autenticaÁ„o, permiss„o, pagamento, dado sensÌvel |
+| Agente | Modelo | Esfor√ßo | Para qu√™ |
+|---|---|---|---|
+| `pesquisa-web` | Haiku | baixo | pesquisa na web, leitura de p√°gina e documenta√ß√£o |
+| `levantamento` | Haiku | baixo | busca e leitura nos arquivos do projeto, sem editar; devolve a conclus√£o |
+| `mecanico` | Sonnet | baixo | trabalho a partir de padr√£o pronto: tela, teste, tradu√ß√£o, varia√ß√£o de texto, planilha, conserto pequeno |
+| `revisor` | Sonnet | m√©dio | revis√£o independente de qualquer entrega (c√≥digo, texto, p√°gina, planilha); s√≥ l√™ |
+| `qa-funcional` | Sonnet | m√©dio | testa a fun√ß√£o como o usu√°rio final usaria |
+| `qa-exploratorio` | Sonnet | m√©dio | tenta quebrar fora do caminho feliz; acessibilidade |
+| `qa-automacao` | Sonnet | m√©dio | escreve os testes que faltam (s√≥ arquivos de teste) |
+| `construtor` | Opus | m√©dio | o que √© novo: m√≥dulo, p√°gina, texto original, an√°lise, conserto com v√°rias partes |
+| `qa-seguranca` | Opus | alto | ataca a fun√ß√£o em inst√¢ncia local |
+| `seguranca` | Fable | alto | dados, isolamento, autentica√ß√£o, permiss√£o, pagamento, dado sens√≠vel, o que move dinheiro |
 
-## Como usar em outro projeto
+## Como usar
 
-1. Copiar os arquivos para `.claude/agents/` do projeto (a pasta `.claude/` fica fora do git).
-2. Trocar o caminho `<pasta do projeto>` e as referÍncias especÌficas (ADRs, `docs/SEGURANCA.md`, `npm run check`) pelas do projeto novo.
-3. Colar no `AGENTS.md` o trecho da Regra 1.
-4. Enquanto o Fable estiver vetado, trocar `model: fable` por `model: opus` no `seguranca`.
+1. Copiar os arquivos para `.claude/agents/` do projeto. Essa pasta costuma ficar fora do git: se a equipe precisa dos agentes, versionar `.claude/agents/` de prop√≥sito.
+2. N√£o √© preciso trocar caminho nenhum. O que √© pr√≥prio do projeto (comando de verifica√ß√£o, regras de seguran√ßa, idiomas, ambiente de teste) fica no `AGENTS.md` ou `CLAUDE.md` dele, que todo agente l√™ antes de come√ßar.
+3. Colar no `AGENTS.md` o trecho que est√° no fim da Regra 1.
+4. Se o uso semanal do Fable passar de 80%, trocar `model: fable` por `model: opus` no `seguranca` at√© a janela renovar ([Regra 1](../regras/01-modelo-por-tarefa.md)).
+5. Copiar s√≥ os agentes que o projeto usa: a descri√ß√£o de cada um entra no contexto de toda sess√£o. Projeto sem sistema (s√≥ p√°ginas, textos, v√≠deos, campanhas) costuma precisar de `pesquisa-web`, `levantamento`, `mecanico`, `revisor`, `construtor` e `seguranca`.
 
-## O que todo agente traz (desde 09/12/2026)
+## O que todo agente traz
 
-- `model` e `effort` no cabeÁalho: Haiku com esforÁo baixo; Sonnet e Opus com mÈdio; `qa-seguranca` e `seguranca` com alto.
-- A primeira linha do relatÛrio diz o modelo usado, para o registro de uso ([Regra 12](../regras/12-medir-todo-mes.md)).
-- Duas falhas na mesma verificaÁ„o: o agente para e avisa que a tarefa precisa subir de nÌvel ([Regra 6](../regras/06-piso-de-seguranca-e-subida-de-nivel.md)).
-- `pesquisa-web` e `levantamento` tÍm a lista de ferramentas presa no cabeÁalho (`tools`). Vale fazer o mesmo com `qa-funcional`, `qa-exploratorio` e `qa-seguranca` assim que se souber quais ferramentas de navegador e de banco o projeto usa: o que est· no cabeÁalho a ferramenta impıe, o que est· no texto o agente pode esquecer ([Regra 10](../regras/10-revisao-independente.md)).
-- Para delegar, usar o [modelo de briefing](../modelos/BRIEFING.md).
+- `model` e `effort` no cabe√ßalho.
+- A primeira linha do relat√≥rio diz o modelo usado, para o registro de uso ([Regra 12](../regras/12-medir-todo-mes.md)).
+- A regra de parar ap√≥s duas falhas e avisar que a tarefa precisa subir de n√≠vel, em vez de insistir ([Regra 6](../regras/06-piso-de-seguranca-e-subida-de-nivel.md)).
+- Quem s√≥ l√™ tem a lista de ferramentas presa (`tools`): `pesquisa-web`, `levantamento` e `revisor`. Quem testa e n√£o conserta tem a edi√ß√£o bloqueada (`disallowedTools: Edit, NotebookEdit`): `qa-funcional`, `qa-exploratorio` e `qa-seguranca`; eles ainda gravam arquivo novo (relat√≥rio, print, teste de prova). O que est√° no cabe√ßalho a ferramenta imp√µe; o que est√° no texto o agente pode esquecer ([Regra 10](../regras/10-revisao-independente.md)).
+
+Para delegar, usar o [modelo de briefing](../modelos/BRIEFING.md).

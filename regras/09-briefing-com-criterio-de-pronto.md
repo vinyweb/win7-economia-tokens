@@ -15,6 +15,18 @@ O maior desperdício não é token de leitura: é o ciclo "tenta, erra, tenta de
 
 Modelo pronto em [`../modelos/BRIEFING.md`](../modelos/BRIEFING.md).
 
+## Critério de pronto fora do código
+
+| Entrega | O que prova que está pronta |
+|---|---|
+| Código | o comando de teste e a saída esperada |
+| Pesquisa | cada fato com a fonte aberta, e o que não deu para conferir marcado |
+| Texto | a lista do que tem de constar, o tamanho e o tom; nada inventado sobre o cliente |
+| Página | print em tela de celular (375 px) e de computador, sem texto cortado, e os links funcionando |
+| Vídeo | duração, formato e proporção pedidos; legenda conferida com a fala |
+| Planilha e dados | os totais batendo com a fonte e a contagem de linhas |
+| Campanha | conferência a seco do que será publicado, com orçamento, público e destino |
+
 ## Como aplicar
 
 - Briefing grande vai **em arquivo**, e o agente recebe o caminho. Apontar para o documento em vez de colar o conteúdo.

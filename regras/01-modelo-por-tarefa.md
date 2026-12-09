@@ -29,6 +29,13 @@ Cada tarefa vai ao modelo **mais barato que dá conta**. Todo subagente declara 
 - **05/12/2026:** com o limite semanal do Fable em 82%, Fable vetado até o Owner liberar; o agente `seguranca` passa a rodar com `model: opus`.
 - **05/12/2026, à tarde:** teto semanal de 65% → 80% → "sem teto" por ora. Se o limite acabar, quem clica em "redefinir uso" é o Owner, nunca o Claude. Continua valendo o modelo mais barato que dá conta.
 
+## O que vale hoje (revisto em 09/12/2026)
+
+- **A tabela acima vale inteira.** O que muda de semana para semana é o veto e o teto, abaixo.
+- **Fable:** vetado em 05/12/2026 "até o Owner liberar". Este repositório não tem registro da liberação. Enquanto o veto valer, o agente `seguranca` roda com `model: opus`; é uma exceção ao piso da [Regra 6](06-piso-de-seguranca-e-subida-de-nivel.md), decidida pelo Owner. Quando ele liberar, anotar aqui a data e voltar o agente para `model: fable`.
+- **Teto semanal:** pelas datas, o último registrado é "máximo 10%" (06/12/2026, [Regra 4](04-teto-de-consumo-semanal.md)), posterior ao "sem teto" de 05/12. Vale sempre o último que o Owner disse.
+- **Subir e descer de modelo:** [Regra 6](06-piso-de-seguranca-e-subida-de-nivel.md).
+
 ## Trecho para colar no `AGENTS.md` de um projeto
 
 ```markdown
